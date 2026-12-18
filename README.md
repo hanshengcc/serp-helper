@@ -12,7 +12,8 @@
 
 **中文文档** | [English Documentation](./README.en.md)
 
-👉 **立即免费体验（新用户点击 Start 即送体验积分）**：[https://t.me/serpHelper_bot](https://t.me/serpHelper_bot)
+👉 **立即免费体验（新用户点击 Start 即送体验积分）**：[https://t.me/serpHelper_bot](https://t.me/serpHelper_bot)  
+📖 **Telegram 极速图文介绍页（适合群内转发）**：[https://telegra.ph/SERP-Helper-SEO-Automation-Guide-12-18](https://telegra.ph/SERP-Helper-SEO-Automation-Guide-12-18)
 
 </div>
 
