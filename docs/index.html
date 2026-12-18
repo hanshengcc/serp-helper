@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERP Helper (@serpHelper_bot) — 百度/Bing 批量查搜索量 & 站长绑站提 API Key 自动化工具</title>
+  <meta name="description" content="SERP Helper (@serpHelper_bot) 是一站式 SEO 与站长自动化 Telegram 机器人：支持 10 万词批量查百度月搜索量、2 万词查 Bing 搜索量、500 站自动过码绑百度站长、200 站绑首个 Bing 站并批量提 API Key，支持自带 Cookie 与无 Cookie 托管双模式，按量计费、失败全额退。" />
+  <meta name="keywords" content="百度搜索量批量查询,Bing搜索量查询,Bing Webmaster API Key,百度站长批量绑定,SEO关键词查量工具,Telegram SEO Bot,SERP Helper" />
+  <link rel="canonical" href="https://hanshengcc.github.io/serp-helper/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SERP Helper — Bulk Baidu & Bing Keyword Volume + Webmaster Automation Bot" />
+  <meta property="og:description" content="Automate 100k Baidu & 20k Bing keyword search volume lookups, batch Baidu/Bing Webmaster verification, and Bing API key extraction on Telegram. Pay-per-use with auto refunds." />
+  <meta property="og:url" content="https://hanshengcc.github.io/serp-helper/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/hanshengcc/serp-helper/main/assets/banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SERP Helper (@serpHelper_bot) — SEO & Webmaster Automation" />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/hanshengcc/serp-helper/main/assets/banner.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SERP Helper",
+    "alternateName": "@serpHelper_bot",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Telegram, Web, iOS, Android, macOS, Windows",
+    "url": "https://t.me/serpHelper_bot",
+    "description": "Automated bulk Baidu & Bing keyword search volume lookup, Baidu/Bing Webmaster batch site verification, and Bing API key extraction via Telegram.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.03",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121933;
+      --surface-2: #182244;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); }
+    .brand strong { font-size: 1.1rem; letter-spacing: 0.2px; }
+    .brand span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .cta-sm {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; text-decoration: none;
+      padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+    }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .hero-banner { width: 100%; max-height: 300px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .hero-body { padding: 24px 26px 26px; }
+    h1 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.3; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; text-decoration: none;
+      padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 0.96rem;
+      box-shadow: 0 8px 24px rgba(14,165,233,0.3);
+    }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      background: var(--surface); padding: 8px; border-radius: 14px; border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab {
+      flex: 1 1 auto; text-align: center; background: transparent; color: var(--muted);
+      border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.93rem;
+      transition: all .15s ease;
+    }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab.active { background: var(--accent-glow); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(56,189,248,0.35); }
+    .panel {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+    }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      display: inline-block; margin-top: 8px; font-size: 0.78rem; padding: 3px 9px;
+      border-radius: 999px; background: rgba(34,197,94,0.14); color: #4ade80; font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .price-hi { color: #38bdf8; font-weight: 700; }
+    pre {
+      background: #070b16; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; margin: 10px 0 16px;
+    }
+    .note-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.85rem;
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="zh"] { display: none; }
+    body.en [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://t.me/serpHelper_bot" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/hanshengcc/serp-helper/main/assets/avatar.png" alt="SERP Helper Logo" />
+        <div>
+          <strong>SERP Helper</strong>
+          <span>@serpHelper_bot</span>
+        </div>
+      </a>
+      <div class="top-actions">
+        <button class="lang-btn" id="langToggle" type="button">English / 中文</button>
+        <a class="cta-sm" href="https://t.me/serpHelper_bot" target="_blank" rel="noopener">
+          <span data-lang="zh">打开机器人</span><span data-lang="en">Open Bot</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="hero-banner" src="https://raw.githubusercontent.com/hanshengcc/serp-helper/main/assets/banner.png" alt="SERP Helper SEO & Webmaster Automation" />
+      <div class="hero-body">
+        <h1 data-lang="zh">百度 / Bing 批量查搜索量 & 站长绑站提 API Key 自动化平台</h1>
+        <h1 data-lang="en">Bulk Baidu & Bing Keyword Volume + Webmaster Verification & API Key Bot</h1>
+        <p class="subtitle" data-lang="zh">免安装软件、不强制包月。支持最高 10 万词查百度月量、2 万词查 Bing 搜索量、500 站自动过码绑百度、200 站绑 Bing 首站提 API Key；同时支持「自带 Cookie」与「无 Cookie 平台供号/代购」双模式，失败全额退积分。</p>
+        <p class="subtitle" data-lang="en">Pay-as-you-go Telegram automation for SEO teams & webmasters: lookup up to 100k Baidu & 20k Bing keywords, batch verify Baidu/Bing Webmaster sites, and extract Bing API keys — with both Bring-Your-Own-Cookie and Managed No-Cookie modes.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="https://t.me/serpHelper_bot" target="_blank" rel="noopener">
+            <span data-lang="zh">🚀 立即免费体验 (@serpHelper_bot)</span>
+            <span data-lang="en">🚀 Launch @serpHelper_bot (Free Credits)</span>
+          </a>
+          <a class="btn-ghost" href="https://telegra.ph/SERP-Helper-SEO-Automation-Guide-12-18" target="_blank" rel="noopener">
+            <span data-lang="zh">📄 Telegraph 图文版</span>
+            <span data-lang="en">📄 Telegraph Guide</span>
+          </a>
+          <a class="btn-ghost" href="https://github.com/hanshengcc/serp-helper" target="_blank" rel="noopener">
+            <span data-lang="zh">🐙 GitHub 文档与模板</span>
+            <span data-lang="en">🐙 GitHub Docs & Templates</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="features" type="button">
+        <span data-lang="zh">✨ 核心功能</span><span data-lang="en">✨ Features</span>
+      </button>
+      <button class="tab" data-tab="pricing" type="button">
+        <span data-lang="zh">🏷️ 透明价目表</span><span data-lang="en">🏷️ Pricing</span>
+      </button>
+      <button class="tab" data-tab="guide" type="button">
+        <span data-lang="zh">📦 批量格式 & 上手</span><span data-lang="en">📦 Quick Start</span>
+      </button>
+      <button class="tab" data-tab="faq" type="button">
+        <span data-lang="zh">🛡️ 安全与 FAQ</span><span data-lang="en">🛡️ Security & FAQ</span>
+      </button>
+    </nav>
+
+    <section class="panel active" id="panel-features">
+      <div class="grid">
+        <div class="card">
+          <h3>🔎 <span data-lang="zh">百度月均搜索量 & 拓词</span><span data-lang="en">Bulk Baidu Volume & Expansion</span></h3>
+          <p data-lang="zh">直接上传 .txt/.csv 文件，自动识别 UTF-8/GBK 并去重，输出 PC/移动月量、竞争度、指导价与预估点击；支持 50 种子词拓出 3,000 长尾词。</p>
+          <p data-lang="en">Upload .txt/.csv up to 100k keywords per run with live progress and UTF-8 BOM CSV output (Desktop/Mobile volume, CPC, competition). Plus seed expansion up to 3,000 keywords.</p>
+          <span class="badge">≤ 100,000 words / order</span>
+        </div>
+        <div class="card">
+          <h3>🌐 <span data-lang="zh">Bing 搜索量批量查询</span><span data-lang="en">Bulk Bing Search Volume</span></h3>
+          <p data-lang="zh">覆盖中文 (cn/zh-CN) 与英文 (us/en-US) 地区，提供 180 天精准/宽泛展现量及可选相关词拓展，自动回传 Excel 友好 CSV。</p>
+          <p data-lang="en">Query official Bing 180-day exact & broad impressions across US/EN and CN/ZH regions with optional related keyword expansion.</p>
+          <span class="badge">≤ 20,000 words / order</span>
+        </div>
+        <div class="card">
+          <h3>🐻 <span data-lang="zh">百度站长批量绑站</span><span data-lang="en">Baidu Webmaster Batch Bind</span></h3>
+          <p data-lang="zh">自动识别处理旋转验证码，导出验证文件汇总 CSV，24 小时内免费一键验证并提准入 Token；支持 site_api 全自动验证及 5 万条 API 推 URL。</p>
+          <p data-lang="en">Auto-solve rotating CAPTCHAs, batch onboard up to 500 domains, free 1-click verification within 24h + push Token extraction & 50k URL submission.</p>
+          <span class="badge">≤ 500 sites / batch</span>
+        </div>
+        <div class="card">
+          <h3>🧩 <span data-lang="zh">Bing 首站绑定 + 提 API Key</span><span data-lang="en">Bing First-Site Bind & API Key</span></h3>
+          <p data-lang="zh">独立粘性住宅 IP + 隔离浏览器沙箱双并发运行，导出 XML/Meta/CNAME 验证信息，24 小时内免费一键验证并导出全部 Bing API Key。</p>
+          <p data-lang="en">Isolated ephemeral browser + dedicated residential IP per run. Exports BingSiteAuth.xml / Meta / CNAME and auto-extracts API keys upon verification.</p>
+          <span class="badge">≤ 200 sites / batch</span>
+        </div>
+        <div class="card">
+          <h3>🛒 <span data-lang="zh">支持无 Cookie 平台供号/代购</span><span data-lang="en">No-Cookie Managed Mode</span></h3>
+          <p data-lang="zh">不想自己养号导 Cookie？只需发送目标域名或所需 Bing Key 数量，库存充足立即秒跑，无库存自动派单采购并全自动交付。</p>
+          <p data-lang="en">No accounts on hand? Choose Managed Mode and simply submit your domains or API key quantity — fulfilled automatically from our pool or on-demand.</p>
+          <span class="badge">BYO Cookie & Managed</span>
+        </div>
+        <div class="card">
+          <h3>💡 <span data-lang="zh">免费双引擎实时下拉词</span><span data-lang="en">Free Baidu + Bing Suggest</span></h3>
+          <p data-lang="zh">输入任意主词，同步返回百度与 Bing 实时下拉联想词，每天 20 次免费额度，写作选词零成本直接用。</p>
+          <p data-lang="en">Real-time autocomplete scraping for both Baidu and Bing — 20 free runs every day.</p>
+          <span class="badge">Free · 20/day</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-pricing">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-lang="zh">服务项目</span><span data-lang="en">Service</span></th>
+            <th><span data-lang="zh">自带 Cookie / 常规价</span><span data-lang="en">Standard / BYO Cookie</span></th>
+            <th><span data-lang="zh">无 Cookie 平台供号</span><span data-lang="en">Managed (No Cookie)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🔎 <span data-lang="zh">百度月均搜索量</span><span data-lang="en">Baidu Keyword Volume</span></td>
+            <td class="price-hi">¥0.20 / 100 词 (20 积分)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🌐 <span data-lang="zh">Bing 搜索量（含相关词）</span><span data-lang="en">Bing Keyword Volume</span></td>
+            <td class="price-hi">¥0.20 / 100 词 (20 积分)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🌱 <span data-lang="zh">百度凤巢拓词（≤3000词）</span><span data-lang="en">Baidu Keyword Expansion</span></td>
+            <td class="price-hi">¥0.30 / 次 (30 积分)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🐻 <span data-lang="zh">绑定百度站长（含过码+验证+Token）</span><span data-lang="en">Baidu Site Bind + Verify + Token</span></td>
+            <td class="price-hi">¥0.50 / 站 (50 积分)</td>
+            <td class="price-hi">¥2.00 / 站 (200 积分)</td>
+          </tr>
+          <tr>
+            <td>🧩 <span data-lang="zh">绑首个 Bing 站 + 自动提 API Key</span><span data-lang="en">Bing First-Site Bind + API Key</span></td>
+            <td class="price-hi">¥0.50 / 站 (50 积分)</td>
+            <td class="price-hi">¥5.00 / 站 (500 积分)</td>
+          </tr>
+          <tr>
+            <td>🔑 <span data-lang="zh">获取 Bing API Key</span><span data-lang="en">Bing API Key Extraction</span></td>
+            <td class="price-hi">¥0.50 / 个 (50 积分)</td>
+            <td class="price-hi">¥5.00 / 个 (500 积分)</td>
+          </tr>
+          <tr>
+            <td>🚀 <span data-lang="zh">百度推 URL (≤5万条) / 续验 / 取Token</span><span data-lang="en">Baidu Push URLs / Reverify</span></td>
+            <td class="price-hi">¥0.05 / 次 (5 积分)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>💡 <span data-lang="zh">百度 + Bing 下拉词</span><span data-lang="en">Baidu + Bing Autocomplete</span></td>
+            <td class="price-hi"><span data-lang="zh">免费（每日 20 次）</span><span data-lang="en">Free (20/day)</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box">
+        <span data-lang="zh">💎 <b>USDT (TRC20) 15 秒链上自动到账</b>（1 USDT = 720 积分 / ¥7.20）：单笔充 <b>20U 送 10%</b> · <b>50U 送 20%</b> · <b>100U 送 30%</b>。所有任务先冻结后按实际成功数结算，失败秒退。</span>
+        <span data-lang="en">💎 <b>Automated USDT (TRC20) Top-Up</b> (~15s on-chain credit, 1 USDT = 720 credits): <b>+10%</b> on ≥20U · <b>+20%</b> on ≥50U · <b>+30%</b> on ≥100U. Pay only for successful items; failures auto-refund instantly.</span>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-guide">
+      <h3 data-lang="zh">1. 批量查搜索量（直接上传 .txt / .csv，≤ 20MB）</h3>
+      <h3 data-lang="en">1. Bulk Keyword Lookup (.txt / .csv up to 20MB)</h3>
+      <pre>seo tools
+bing webmaster api
+keyword research
+百度搜索量查询</pre>
+
+      <h3 data-lang="zh">2. 批量绑定 Bing 首站（每行一条，代理留空自动走内置住宅 IP）</h3>
+      <h3 data-lang="en">2. Bulk Bing First-Site Bind (Proxy optional — built-in residential IP used by default)</h3>
+      <pre>site1.com----[{"name":"BWTUserCookie","value":"..."}]
+site2.com----[{"name":"BWTUserCookie","value":"..."}]----socks5://user:pass@ip:port</pre>
+
+      <h3 data-lang="zh">3. 无 Cookie 托管模式（只发域名或数量即可）</h3>
+      <h3 data-lang="en">3. Managed No-Cookie Mode (Domains or Quantity Only)</h3>
+      <pre>example1.com
+example2.com
+example3.com</pre>
+    </section>
+
+    <section class="panel" id="panel-faq">
+      <div class="grid">
+        <div class="card">
+          <h3>🔒 <span data-lang="zh">自带 Cookie 会被留存吗？</span><span data-lang="en">Are my cookies stored?</span></h3>
+          <p data-lang="zh">不会。Cookie 仅使用 AES-256-GCM 加密用于当次验证会话，验证完成或满 24 小时立即永久销毁。</p>
+          <p data-lang="en">No. Cookies are AES-256-GCM encrypted solely for the active verification window and permanently wiped once verified or expired (24h).</p>
+        </div>
+        <div class="card">
+          <h3>💸 <span data-lang="zh">如果部分站点或关键词失败怎么计费？</span><span data-lang="en">What if some items fail?</span></h3>
+          <p data-lang="zh">先冻结预估积分，跑完后严格按实际成功条数/站数扣费，失败项自动秒退余额。</p>
+          <p data-lang="en">Estimated credits are frozen upfront, then settled strictly on successful results. Failed items are refunded automatically.</p>
+        </div>
+        <div class="card">
+          <h3>💬 <span data-lang="zh">大客户或遇到问题怎么联系？</span><span data-lang="en">How to reach support?</span></h3>
+          <p data-lang="zh">在 @serpHelper_bot 点击底部「💬 在线客服」即可匿名直达人工客服，支持文字、截图与文件。</p>
+          <p data-lang="en">Tap "Support" inside @serpHelper_bot to chat directly with our team (supports text, screenshots, and files).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://t.me/serpHelper_bot" target="_blank" rel="noopener">Telegram: @serpHelper_bot</a>
+      <a href="https://telegra.ph/SERP-Helper-SEO-Automation-Guide-12-18" target="_blank" rel="noopener">Telegraph Guide</a>
+      <a href="https://github.com/hanshengcc/serp-helper" target="_blank" rel="noopener">GitHub Repo</a>
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    function setTab(name, pushUrl = true) {
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+      panels.forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
+      if (pushUrl) {
+        const u = new URL(location.href);
+        u.searchParams.set('tab', name);
+        history.replaceState(null, '', u);
+      }
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+    const langBtn = document.getElementById('langToggle');
+    function setLang(lang, pushUrl = true) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      if (pushUrl) {
+        const u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u);
+      }
+    }
+    langBtn.addEventListener('click', () => setLang(document.body.classList.contains('en') ? 'zh' : 'en'));
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('tab') && document.getElementById('panel-' + params.get('tab'))) setTab(params.get('tab'), false);
+    if (params.get('lang') === 'en' || (!params.get('lang') && navigator.language && !navigator.language.toLowerCase().startsWith('zh'))) {
+      setLang('en', false);
+    }
+  </script>
+</body>
+</html>
