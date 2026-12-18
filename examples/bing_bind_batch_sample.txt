@@ -1,0 +1,4 @@
+# 每行格式：域名----微软Cookie(JSON或Cookie串)----可选代理(留空自动使用内置住宅IP)
+# Format per line: domain----BingCookieJSON----OptionalProxy
+example-site1.com----[{"name":"BWTUserCookie","value":"REPLACE_WITH_YOUR_COOKIE","domain":".bing.com","path":"/"}]
+example-site2.com----[{"name":"BWTUserCookie","value":"REPLACE_WITH_YOUR_COOKIE","domain":".bing.com","path":"/"}]----socks5://user:pass@ip:port
